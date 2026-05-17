@@ -1,0 +1,146 @@
+.user-shell {
+    min-height: calc(100vh - 96px);
+    padding: 24px;
+    background: transparent;
+}
+
+.user-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.user-sidebar,
+.panel-card,
+.user-page-head,
+.kpi-card,
+.booking-item {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(23, 32, 51, 0.08);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(12px);
+}
+
+.user-sidebar {
+    position: sticky;
+    top: 110px;
+    border-radius: 24px;
+    padding: 18px;
+}
+
+.user-profile-card {
+    padding: 18px;
+    border-radius: 20px;
+    text-align: center;
+    background: linear-gradient(180deg, rgba(15, 118, 110, 0.08) 0%, rgba(255, 255, 255, 0.9) 100%);
+    border: 1px solid rgba(15, 118, 110, 0.08);
+    margin-bottom: 16px;
+}
+
+.user-avatar {
+    width: 62px;
+    height: 62px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #0f766e, #f97316);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+    box-shadow: 0 14px 28px rgba(15, 118, 110, 0.2);
+}
+
+.user-profile-card h6 {
+    margin: 0;
+    font-weight: 800;
+    color: #172033;
+}
+
+.user-profile-card small {
+    color: #64748b;
+    word-break: break-word;
+}
+
+.user-menu {
+    display: grid;
+    gap: 8px;
+}
+
+.user-menu-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 16px;
+    color: #334155;
+    text-decoration: none;
+    font-weight: 700;
+    border: 1px solid transparent;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.user-menu-link:hover,
+.user-menu-link.active {
+    transform: translateX(2px);
+    background: rgba(15, 118, 110, 0.08);
+    border-color: rgba(15, 118, 110, 0.12);
+    color: #0f172a;
+}
+
+.user-menu-link.logout {
+    color: #b91c1c;
+}
+
+.user-main {
+    min-width: 0;
+}
+
+.user-page-head {
+    padding: 18px 20px;
+    border-radius: 24px;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.user-page-head h1,
+.user-page-head h2 {
+    margin: 0;
+    font-size: 1.7rem;
+    letter-spacing: -0.03em;
+    color: #172033;
+    font-weight: 800;
+}
+
+.panel-card {
+    padding: 18px;
+    border-radius: 24px;
+}
+
+@media (max-width: 991px) {
+    .user-shell {
+        padding: 14px;
+    }
+
+    .user-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .user-sidebar {
+        position: static;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .user-page-head,
+    .panel-card,
+    .user-sidebar {
+        border-radius: 20px;
+    }
+}

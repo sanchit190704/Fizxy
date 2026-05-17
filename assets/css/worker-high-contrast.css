@@ -1,0 +1,136 @@
+/* High-Contrast Worker Panel Styles */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&display=swap');
+
+.worker-shell {
+    min-height: calc(100vh - 120px);
+    padding: 32px;
+    background: transparent;
+    font-family: 'Manrope', sans-serif;
+}
+
+.worker-shell .sidebar,
+.worker-shell .stat-card,
+.worker-shell .earnings-card,
+.worker-shell .job-card,
+.worker-shell .profile-card,
+.worker-shell .settings-card {
+    background: #ffffff;
+    border: 2px solid #e5e7eb;
+    border-radius: 28px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.18);
+    padding: 36px;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.worker-shell .sidebar:hover,
+.worker-shell .stat-card:hover,
+.worker-shell .job-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 35px 80px rgba(0, 0, 0, 0.25);
+    border-color: #d1d5db;
+}
+
+.worker-shell .sidebar {
+    min-height: 400px;
+}
+
+.worker-shell .sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 24px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: #333333;
+    border: 2px solid transparent;
+    transition: all 0.2s ease;
+    margin-bottom: 12px;
+}
+
+.worker-shell .sidebar .nav-link:hover {
+    background: #f3f4f6;
+    color: #111111;
+    border-color: #0f766e;
+    transform: translateX(8px);
+}
+
+.worker-shell .sidebar .nav-link.active {
+    background: #0f766e;
+    color: #ffffff;
+    border-color: #0f766e;
+    box-shadow: 0 20px 40px rgba(15, 118, 110, 0.3);
+}
+
+body.dark-mode .worker-shell .sidebar,
+body.dark-mode .worker-shell .stat-card,
+body.dark-mode .worker-shell .earnings-card,
+body.dark-mode .worker-shell .job-card,
+body.dark-mode .worker-shell .profile-card,
+body.dark-mode .worker-shell .settings-card {
+    background: #111111;
+    border-color: #444444;
+    color: #ffffff;
+}
+
+body.dark-mode .worker-shell .sidebar .nav-link {
+    color: #cccccc;
+}
+
+body.dark-mode .worker-shell .sidebar .nav-link:hover {
+    background: #222222;
+    color: #ffffff;
+    border-color: #0f766e;
+}
+
+body.dark-mode .worker-shell .sidebar .nav-link.active {
+    background: #0f766e;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .worker-shell {
+        padding: 24px 16px;
+    }
+    
+    .worker-shell .sidebar,
+    .worker-shell .stat-card {
+        padding: 28px 20px;
+    }
+    
+    .worker-shell .sidebar .nav-link {
+        padding: 16px 20px;
+        font-size: 1rem;
+    }
+}
+
+/* Strong hierarchy for stats and jobs */
+.stat-value {
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    font-weight: 900;
+    line-height: 1;
+    color: #111111;
+}
+
+.stat-label {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #333333;
+    margin-top: 8px;
+}
+
+.job-card h5 {
+    font-size: 1.75rem;
+    font-weight: 900;
+    margin-bottom: 16px;
+    color: #111111;
+}
+
+body.dark-mode .stat-value,
+body.dark-mode .job-card h5 {
+    color: #ffffff;
+}
+
+body.dark-mode .stat-label {
+    color: #a3bffa;
+}
