@@ -1,0 +1,14 @@
+.demo-header,.demo-footer .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-block:1rem}
+.demo-logo{font-size:2rem;font-weight:850;line-height:1;letter-spacing:-.08em;text-decoration:none;color:inherit}
+.demo-logo span{color:#739b4e}
+.demo-header nav{display:flex;align-items:center;gap:clamp(.6rem,2vw,1.5rem);flex-wrap:wrap}
+.demo-header nav a{color:#244a37;font-weight:700;text-decoration:none}
+.demo-header nav a:hover{text-decoration:underline}
+.demo-header .demo-chat{background:#e8f0d2;border-radius:99px;padding:.55rem .9rem}
+.demo-search{max-width:34rem;margin:0 0 1.2rem}
+.demo-search .catalog-input{border:1px solid #c7d5bc}
+.demo-filters{margin-bottom:1.25rem}
+.catalog-content,.fixzy-section{scroll-margin-top:1rem}
+.catalog-card-link .fa-whatsapp{margin-right:.55rem}
+.demo-footer{margin-top:3rem;background:#17392e;color:#fff}
+@media(max-width:420px){.demo-header nav a{font-size:.875rem}}

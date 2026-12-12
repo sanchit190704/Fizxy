@@ -1,0 +1,31 @@
+<?php
+return [
+    [
+        1 => ['Home Cleaning', 'fas fa-broom'],
+        2 => ['Handyman', 'fas fa-tools'],
+        3 => ['Moving & Packing', 'fas fa-truck-moving'],
+        4 => ['Assembly', 'fas fa-screwdriver'],
+        5 => ['Plumbing', 'fas fa-wrench'],
+        6 => ['Electrical', 'fas fa-bolt'],
+        7 => ['Painting', 'fas fa-paint-roller'],
+        8 => ['Gardening', 'fas fa-leaf'],
+    ],
+    [
+        [1, 'Deep House Cleaning', 'Get help with a thorough clean of your home.', '3–4 hours'],
+        [1, 'Apartment Cleaning', 'Routine cleaning for apartments and flats.', '2–3 hours'],
+        [2, 'General Repairs', 'Get help with minor fixes around the home.', '1–2 hours'],
+        [2, 'TV Mounting', 'Mount a TV on a suitable wall bracket.', '1 hour'],
+        [3, 'Small Move', 'Get help moving items from a small apartment.', '4–6 hours'],
+        [3, 'Packing Service', 'Get help packing belongings before a move.', '3–4 hours'],
+        [4, 'Flat-Pack Assembly', 'Assemble flat-pack furniture using the supplied instructions.', '2–3 hours'],
+        [4, 'General Furniture Assembly', 'Put together desks, shelves, and other furniture.', '1–2 hours'],
+        [5, 'Leak Repair', 'Get help with a leaking tap or pipe.', '1–2 hours'],
+        [5, 'Drain Cleaning', 'Get help clearing a blocked drain.', '1 hour'],
+        [6, 'Light Fixture Installation', 'Ask about fitting or replacing a light fixture.', '1 hour'],
+        [6, 'Outlet and Switch Repair', 'Ask about repairing a faulty outlet or switch.', '1 hour'],
+        [7, 'Room Painting', 'Refresh the walls of a single room.', '4–6 hours'],
+        [7, 'Exterior House Painting', 'Request a quote to repaint the exterior of your home.', '2–3 days'],
+        [8, 'Lawn Mowing', 'Get help mowing and edging your lawn.', '1–2 hours'],
+        [8, 'Garden Maintenance', 'Get help clearing, tidying, and maintaining your garden.', '2–3 hours'],
+    ],
+];
