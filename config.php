@@ -1,9 +1,9 @@
 <?php
 // Database Configuration
-define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-define('DB_NAME', 'taskrabbit_platform');
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost');
+define('DB_USER', getenv('DB_USER') ?: 'root');
+define('DB_PASS', getenv('DB_PASS') === false ? '' : getenv('DB_PASS'));
+define('DB_NAME', getenv('DB_NAME') ?: 'taskrabbit_platform');
 
 // Create connection
 $conn = mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
@@ -43,7 +43,7 @@ if (session_status() === PHP_SESSION_NONE) {
         'lifetime' => 0, // Cookie expires when browser closes
         'path' => '/',
         'domain' => '',
-        'secure' => false, // Set to true if using HTTPS
+        'secure' => getenv('RENDER') === 'true' || !empty($_SERVER['HTTPS']),
         'httponly' => true,
         'samesite' => 'Lax'
     ];
@@ -85,7 +85,7 @@ if (is_worker_logged_in()) {
 $http_host = $_SERVER['HTTP_HOST'] ?? 'localhost';
 $is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
     || (isset($_SERVER['SERVER_PORT']) && (string)$_SERVER['SERVER_PORT'] === '443');
-$scheme = $is_https ? 'https' : 'http';
+$scheme = (getenv('RENDER') === 'true' || $is_https) ? 'https' : 'http';
 
 $document_root = isset($_SERVER['DOCUMENT_ROOT']) ? realpath($_SERVER['DOCUMENT_ROOT']) : false;
 $project_root = realpath(__DIR__);

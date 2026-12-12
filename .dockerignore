@@ -1,0 +1,6 @@
+.git
+.env
+.env.*
+uploads/
+.vscode/
+fizxy.sql

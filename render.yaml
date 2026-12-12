@@ -1,0 +1,47 @@
+services:
+  - type: pserv
+    name: fixzy-mysql
+    runtime: docker
+    dockerfilePath: ./deploy/mysql.Dockerfile
+    region: singapore
+    plan: starter
+    disk:
+      name: fixzy-database
+      mountPath: /var/lib/mysql
+      sizeGB: 10
+    envVars:
+      - key: MYSQL_DATABASE
+        value: taskrabbit_platform
+      - key: MYSQL_USER
+        value: fixzy
+      - key: MYSQL_PASSWORD
+        generateValue: true
+      - key: MYSQL_ROOT_PASSWORD
+        generateValue: true
+  - type: web
+    name: fixzy
+    runtime: docker
+    region: singapore
+    plan: starter
+    healthCheckPath: /
+    disk:
+      name: fixzy-uploads
+      mountPath: /var/www/html/uploads
+      sizeGB: 1
+    envVars:
+      - key: DB_HOST
+        fromService:
+          name: fixzy-mysql
+          type: pserv
+          property: host
+      - key: DB_USER
+        value: fixzy
+      - key: DB_NAME
+        value: taskrabbit_platform
+      - key: DB_PASS
+        fromService:
+          name: fixzy-mysql
+          type: pserv
+          envVarKey: MYSQL_PASSWORD
+      - key: FIXZY_ADMIN_PASSWORD
+        generateValue: true
